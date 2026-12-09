@@ -1,111 +1,28 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ETXEA · Maïté & Evan</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-:root{--bg:#F8F4EF;--hero:#EFE8DF;--card:#FFF;--bd:#E5DDD3;--tp:#8B735B;--tpd:#6E5944;--tx:#2E2925;--mu:#766D65;--rd:#8B2635;--rdbg:#F9F2F3}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-weight:300}
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
-header{background:var(--card);border-bottom:1px solid var(--bd);padding:14px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;letter-spacing:.18em;font-size:14px;color:var(--tp);cursor:pointer}
-.mono{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:var(--tp);font-weight:600}
-nav{display:flex;gap:22px;flex-wrap:wrap}nav button{background:none;border:none;font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--mu);cursor:pointer;padding-bottom:3px}
-nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(--tp)}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--hero)}
-.lbox{background:var(--card);border:1px solid var(--bd);max-width:440px;width:100%;padding:44px 32px;text-align:center}
-.caps{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tp);display:block;margin-bottom:16px}
-.linp{width:100%;padding:13px;border:1px solid var(--bd);text-align:center;font-size:18px;letter-spacing:.2em;text-transform:uppercase;margin:16px 0;background:var(--bg)}
-.btn{background:var(--tp);color:#fff;border:none;padding:13px 26px;font-family:'Cormorant Garamond',serif;font-size:17px;cursor:pointer}
-.btn:hover{background:var(--tpd)}.tcodes{margin-top:24px;padding-top:16px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu)}
-.tcodes button{background:var(--bg);border:1px solid var(--bd);padding:6px 10px;margin:4px;cursor:pointer;font-size:12px;color:var(--tpd)}
-.sec{display:none}.sec.active{display:block}.hero{background:var(--hero);text-align:center;padding:56px 20px;border-bottom:1px solid var(--bd)}
-.hero h1{font-size:50px;margin:6px 0}.wrap{max-width:1020px;margin:0 auto;padding:40px 20px}.rwrap{max-width:740px;margin:0 auto;padding:40px 20px}
-.card{background:var(--card);border:1px solid var(--bd);padding:24px;margin-bottom:20px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.basque{background:var(--rdbg);border-left:3px solid var(--rd)}.crow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}
-.inp,textarea,select{width:100%;padding:10px;border:1px solid var(--bd);margin:6px 0 12px;font-family:'Montserrat',sans-serif;font-size:14px}
-.fgrid{display:grid;grid-template-columns:1fr 1.5fr 1.5fr 1fr;gap:8px;margin-bottom:8px}
-.fopt{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid var(--bd);margin-bottom:10px;cursor:pointer}
-.fopt.dis{opacity:.45;cursor:not-allowed}.okbox{background:#EEF5EE;border:1px solid #B7D4B7;color:#274E27;padding:14px;margin-top:16px;display:none}
-</style>
-</head>
-<body>
-<div id="login"><div class="lbox">
-  <div class="mono" style="font-size:52px">ME</div><span class="caps">ETXEA · MAÏTÉ & EVAN</span>
-  <h1 style="font-size:36px">Bienvenue</h1>
-  <p style="font-size:14px;color:var(--mu)">Saisissez le code personnel figurant sur votre invitation.</p>
-  <input id="cinp" class="linp" placeholder="EX : MB849X">
-  <button type="button" class="btn" style="width:100%" onclick="openCode(document.getElementById('cinp').value)">Accéder à mon espace</button>
-  <p id="lerr" style="color:var(--rd);font-size:13px;margin-top:10px;display:none"></p>
-  <div class="tcodes"><div>Codes de test :</div>
-    <button type="button" onclick="openCode('MB849X')">MB849X (Mélodie)</button>
-    <button type="button" onclick="openCode('AS412K')">AS412K (Arnaud)</button>
-    <button type="button" onclick="openCode('MK903P')">MK903P (Martin)</button>
-  </div>
-</div></div>
-
-<div id="app" style="display:none">
-<header>
-  <div class="brand" onclick="tab('accueil')"><span class="mono">ME</span><span>ETXEA · MAÏTÉ & EVAN</span></div>
-  <nav>
-    <button type="button" id="n-accueil" class="active" onclick="tab('accueil')">Accueil</button>
-    <button type="button" id="n-espace" onclick="tab('espace')">Mon espace</button>
-    <button type="button" id="n-voyage" onclick="tab('voyage')">Mon voyage</button>
-    <button type="button" id="n-tenue" onclick="tab('tenue')">Tenue</button>
-    <button type="button" id="n-repondre" onclick="tab('repondre')">Répondre</button>
-    <button type="button" onclick="quit()" style="font-size:12px;color:var(--tp)">Quitter</button>
-  </nav>
-</header>
-
-<section id="t-accueil" class="sec active">
-  <div class="hero"><div class="mono" style="font-size:48px">ME</div><h1>Maïté et Evan</h1><span class="caps">ARCANGUES · PAYS BASQUE · 30 OCTOBRE 2027</span><div class="serif" style="font-size:20px;margin-top:16px"><strong id="jrest" style="font-size:36px">326</strong> <em>jours avant le grand jour</em></div></div>
-  <div class="wrap">
-    <h2 style="font-size:32px;margin-bottom:10px">Bienvenue chez nous</h2>
-    <p style="max-width:720px;font-size:15px">Nous sommes si heureux de vous compter parmi nous. Retrouvez ici votre programme personnel, votre voyage et votre hébergement.</p>
-    <div class="serif" style="font-style:italic;font-size:26px;color:var(--tp);margin:14px 0">Maïté et Evan</div>
-    <button type="button" class="btn" style="margin-bottom:32px" onclick="tab('espace')">Mon espace et ma réponse</button>
-    <div class="g3">
-      <div class="card"><span class="caps">LES LIEUX</span><p style="font-size:14px">Église Saint-Jean-Baptiste et Théâtre de la Nature à Arcangues. Domaine de Brindos à Anglet. Hôtel du Palais à Biarritz.</p></div>
-      <div class="card"><span class="caps">LA TENUE</span><p style="font-size:14px">Tenue de cérémonie le samedi (chapeau bienvenu). Dimanche : en blanc, avec une touche de rouge.</p></div>
-      <div class="card"><span class="caps">UNE QUESTION ?</span><p style="font-size:14px">Muriel Saldalamacchia<br>+33 6 07 41 01 17<br>hello@muriel-saldalamacchia.com</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="t-espace" class="sec"><div class="wrap">
-  <span class="caps">MON ESPACE</span><h1 id="ebonjour" style="font-size:40px;margin-bottom:6px">Bonjour</h1>
-  <p style="margin-bottom:20px">Voici votre programme personnel. Merci de répondre avant le 30 juin 2027.</p>
-  <button type="button" class="btn" style="margin-bottom:28px" onclick="tab('repondre')">Répondre</button>
-  <div class="g3">
-    <div class="card"><span class="caps">MON PROGRAMME</span><div id="eprog" style="font-size:14px"></div></div>
-    <div class="card" id="cev"><span class="caps">MON VOYAGE</span><div id="evoy" style="font-size:14px"></div></div>
-    <div class="card" id="ceh"><span class="caps">MON HÉBERGEMENT</span><div id="eheb" style="font-size:14px"></div></div>
-  </div>
-</div></section>
-
-<section id="t-voyage" class="sec"><div class="rwrap">
-  <span class="caps">MON VOYAGE</span><h1 id="vtitre" style="font-size:40px;margin-bottom:20px">Votre voyage</h1>
-  <div class="card"><span class="caps">ALLER</span><div id="valler" style="font-size:14px"></div></div>
-  <div class="card"><span class="caps">RETOUR · CHOISISSEZ VOTRE VOL</span><div id="vretour"></div></div>
-  <button type="button" class="btn" onclick="tab('repondre')">Continuer vers ma réponse</button>
-</div></section>
-
-<section id="t-tenue" class="sec"><div class="rwrap">
-  <span class="caps">LA TENUE</span><h1 style="font-size:40px;margin-bottom:20px">Que porter ?</h1>
-  <div class="card" id="tmj"><span class="caps">MERCREDI 27 & JEUDI 28</span><h3>Tenue de ville élégante</h3></div>
-  <div class="card" id="tv"><span class="caps">VENDREDI 29 · WELCOME PARTY</span><h3>Tenue cocktail chic</h3></div>
-  <div class="card"><span class="caps">SAMEDI 30 · CÉRÉMONIE & DÎNER</span><h3>Tenue de cérémonie (chapeau bienvenu)</h3></div>
-  <div class="card basque" id="td"><span class="caps" style="color:var(--rd)">DIMANCHE 31 · BRUNCH</span><h3>En blanc, avec une touche de rouge</h3><p style="font-size:14px">Foulard, ceinture ou accessoire rouge.</p></div>
-</div></section>
-
-<section id="t-repondre" class="sec"><div class="rwrap">
-  <span class="caps">MA RÉPONSE · AVANT LE 30 JUIN 2027</span><h1 id="rtitre" style="font-size:40px;margin-bottom:20px">Serez-vous des nôtres ?</h1>
-  <div class="card"><h3 style="margin-bottom:12px">· Les personnes de mon foyer</h3><div id="fmembres"></div><button type="button" class="btn" style="padding:6px 14px;font-size:14px" onclick="addM()">+ Ajouter une personne</button></div>
-  <div class="card"><h3 style="margin-bottom:12px">1. Ma présence</h3><div id="rev"></div></div>
-  <div class="card" id="rvoy"><h3 style="margin-bottom:12px">2. Mon voyage</h3><p id="rvaller" style="font-weight:500;font-size:14px"></p><p style="font-size:14px;margin-top:8px"><strong>Retour :</strong> <span id="rvret">À choisir dans Mon voyage</span></p></div>
-  <div class="card"><h3 style="margin-bottom:12px">3. Allergies et régimes</h3><textarea id="rall" rows="2" placeholder="Précisez ici..."></textarea></div>
-  <div class="card"><h3 style="margin-bottom:12px">4. Voiture sur place</h3>
-    <label class="crow"><input type="radio" name="voit" checked onclick="document.getElementById('bplaque').style.display='none'"> Non</label>
-    <label class="crow"><input type="radio" name="voit" onclick="document.getElementById('bplaque').style.display='block'"> Oui</label>
+<script>
+function openCode(c){
+  c=(c||'').trim().toUpperCase();
+  const D={MB849X:{n:'Mélodie Boddaert',v:'Jeudi 28 oct · Bâle 10h00 → Biarritz 12h10',h:'Domaine de Brindos, Anglet',p:'ALSACE',w:1,d:1,b:1},AS412K:{n:'Arnaud Stévins + compagne',v:'Mercredi 27 oct · Bruxelles 10h00 → Biarritz 11h45',h:'Hôtel du Palais, Biarritz',p:'BEL',m:1,j:1,w:1,d:1,b:1},MK903P:{n:'Martin Kretz et sa compagne',v:'',h:'NON',p:'FR'}};
+  const f=D[c];if(!f){alert('Code introuvable : '+c);return;}
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='block';
+  const pr=f.n.split(' ')[0];
+  document.getElementById('ebonjour').innerText='Bonjour '+pr;
+  document.getElementById('vtitre').innerText='Votre voyage, '+pr;
+  document.getElementById('rtitre').innerText=pr+', serez-vous des nôtres ?';
+  document.getElementById('n-voyage').style.display=f.v?'inline-block':'none';
+  document.getElementById('cev').style.display=f.v?'block':'none';
+  document.getElementById('ceh').style.display=(f.h&&f.h!=='NON')?'block':'none';
+  document.getElementById('rvoy').style.display=f.v?'block':'none';
+  document.getElementById('evoy').innerHTML='<p><strong>Aller :</strong> '+f.v+'</p>';
+  document.getElementById('valler').innerHTML='<p><strong>'+f.v+'</strong></p>';
+  document.getElementById('rvaller').innerText='Aller · '+f.v;
+  document.getElementById('eheb').innerHTML='<p>'+f.h+'</p>';
+  document.getElementById('eprog').innerHTML=(f.m?'<p><strong>Mer. 27 · Dîner 19h</strong></p>':'')+(f.j?'<p><strong>Jeu. 28 · Dîner 19h</strong></p>':'')+(f.w?'<p><strong>Ven. 29 · Welcome Party 19h30</strong></p>':'')+'<p><strong>Sam. 30 · Cérémonie 15h · Cocktail 16h30</strong></p>'+(f.d?'<p><strong>Sam. 30 · Dîner de gala 19h30</strong></p>':'')+(f.b?'<p><strong>Dim. 31 · Brunch 11h30</strong></p>':'');
+  document.getElementById('rev').innerHTML='<label class="crow"><input type="checkbox" checked> Samedi 30 · Cérémonie & Cocktail</label>'+(f.d?'<label class="crow"><input type="checkbox" checked> Samedi 30 · Dîner de gala</label>':'')+(f.b?'<label class="crow"><input type="checkbox" checked> Dimanche 31 · Brunch</label>':'');
+}
+function tab(t){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('t-'+t).classList.add('active');const n=document.getElementById('n-'+t);if(n)n.classList.add('active');}
+function quit(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='flex';}
+function addM(){const d=document.createElement('div');d.className='fgrid';d.innerHTML='<select class="inp"><option>Madame</option><option>Monsieur</option><option>Enfant</option></select><input class="inp" placeholder="Prénom"><input class="inp" placeholder="Nom"><input class="inp" placeholder="Âge">';document.getElementById('fmembres').appendChild(d);}
+function saveRsvp(){document.getElementById('rok').style.display='block';}
+</script>
+</body></html>
