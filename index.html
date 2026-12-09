@@ -23,7 +23,7 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
 .sec{display:none}.sec.active{display:block}.hero{background:var(--hero);text-align:center;padding:56px 20px;border-bottom:1px solid var(--bd)}
 .hero h1{font-size:50px;margin:6px 0}.wrap{max-width:1020px;margin:0 auto;padding:40px 20px}.rwrap{max-width:740px;margin:0 auto;padding:40px 20px}
 .card{background:var(--card);border:1px solid var(--bd);padding:24px;margin-bottom:20px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
 .basque{background:var(--rdbg);border-left:3px solid var(--rd)}.crow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:pointer}
 .inp,textarea,select{width:100%;padding:10px;border:1px solid var(--bd);margin:6px 0 12px;font-family:'Montserrat',sans-serif;font-size:14px}
 .fgrid{display:grid;grid-template-columns:1fr 1.5fr 1.5fr 1fr;gap:8px;margin-bottom:8px}
@@ -37,25 +37,25 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
   <h1 style="font-size:36px">Bienvenue</h1>
   <p style="font-size:14px;color:var(--mu)">Saisissez le code personnel figurant sur votre invitation.</p>
   <input id="cinp" class="linp" placeholder="EX : MB849X">
-  <button type="button" class="btn" style="width:100%" onclick="go()">Accéder à mon espace</button>
+  <button type="button" id="bgo" class="btn" style="width:100%">Accéder à mon espace</button>
   <p id="lerr" style="color:var(--rd);font-size:13px;margin-top:10px;display:none"></p>
   <div class="tcodes"><div>Codes de test :</div>
-    <button type="button" onclick="test('MB849X')">MB849X (Mélodie)</button>
-    <button type="button" onclick="test('AS412K')">AS412K (Arnaud)</button>
-    <button type="button" onclick="test('MK903P')">MK903P (Martin)</button>
+    <button type="button" id="b1">MB849X (Mélodie)</button>
+    <button type="button" id="b2">AS412K (Arnaud)</button>
+    <button type="button" id="b3">MK903P (Martin)</button>
   </div>
 </div></div>
 
 <div id="app" style="display:none">
 <header>
-  <div class="brand" onclick="tab('accueil')"><span class="mono">ME</span><span>ETXEA · MAÏTÉ & EVAN</span></div>
+  <div class="brand" id="bhome"><span class="mono">ME</span><span>ETXEA · MAÏTÉ & EVAN</span></div>
   <nav>
-    <button type="button" id="n-accueil" class="active" onclick="tab('accueil')">Accueil</button>
-    <button type="button" id="n-espace" onclick="tab('espace')">Mon espace</button>
-    <button type="button" id="n-voyage" onclick="tab('voyage')">Mon voyage</button>
-    <button type="button" id="n-tenue" onclick="tab('tenue')">Tenue</button>
-    <button type="button" id="n-repondre" onclick="tab('repondre')">Répondre</button>
-    <button type="button" onclick="quit()" style="font-size:12px;color:var(--tp)">Quitter</button>
+    <button type="button" id="n-accueil" class="active">Accueil</button>
+    <button type="button" id="n-espace">Mon espace</button>
+    <button type="button" id="n-voyage">Mon voyage</button>
+    <button type="button" id="n-tenue">Tenue</button>
+    <button type="button" id="n-repondre">Répondre</button>
+    <button type="button" id="bquit" style="font-size:12px;color:var(--tp)">Quitter</button>
   </nav>
 </header>
 
@@ -65,7 +65,7 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
     <h2 style="font-size:32px;margin-bottom:10px">Bienvenue chez nous</h2>
     <p style="max-width:720px;font-size:15px">Nous sommes si heureux de vous compter parmi nous. Retrouvez ici votre programme personnel, votre voyage et votre hébergement.</p>
     <div class="serif" style="font-style:italic;font-size:26px;color:var(--tp);margin:14px 0">Maïté et Evan</div>
-    <button type="button" class="btn" style="margin-bottom:32px" onclick="tab('espace')">Mon espace et ma réponse</button>
+    <button type="button" id="bgoesp" class="btn" style="margin-bottom:32px">Mon espace et ma réponse</button>
     <div class="g3">
       <div class="card"><span class="caps">LES LIEUX</span><p style="font-size:14px">Église Saint-Jean-Baptiste et Théâtre de la Nature à Arcangues. Domaine de Brindos à Anglet. Hôtel du Palais à Biarritz.</p></div>
       <div class="card"><span class="caps">LA TENUE</span><p style="font-size:14px">Tenue de cérémonie le samedi (chapeau bienvenu). Dimanche : en blanc, avec une touche de rouge.</p></div>
@@ -77,7 +77,7 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
 <section id="t-espace" class="sec"><div class="wrap">
   <span class="caps">MON ESPACE</span><h1 id="ebonjour" style="font-size:40px;margin-bottom:6px">Bonjour</h1>
   <p style="margin-bottom:20px">Voici votre programme personnel. Merci de répondre avant le 30 juin 2027.</p>
-  <button type="button" class="btn" style="margin-bottom:28px" onclick="tab('repondre')">Répondre</button>
+  <button type="button" id="bgorep" class="btn" style="margin-bottom:28px">Répondre</button>
   <div class="g3">
     <div class="card"><span class="caps">MON PROGRAMME</span><div id="eprog" style="font-size:14px"></div></div>
     <div class="card" id="cev"><span class="caps">MON VOYAGE</span><div id="evoy" style="font-size:14px"></div></div>
@@ -89,7 +89,7 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
   <span class="caps">MON VOYAGE</span><h1 id="vtitre" style="font-size:40px;margin-bottom:20px">Votre voyage</h1>
   <div class="card"><span class="caps">ALLER</span><div id="valler" style="font-size:14px"></div></div>
   <div class="card"><span class="caps">RETOUR · CHOISISSEZ VOTRE VOL</span><div id="vretour"></div></div>
-  <button type="button" class="btn" onclick="tab('repondre')">Continuer vers ma réponse</button>
+  <button type="button" id="bgorep2" class="btn">Continuer vers ma réponse</button>
 </div></section>
 
 <section id="t-tenue" class="sec"><div class="rwrap">
@@ -102,9 +102,15 @@ nav button.active,nav button:hover{color:var(--tx);border-bottom:1px solid var(-
 
 <section id="t-repondre" class="sec"><div class="rwrap">
   <span class="caps">MA RÉPONSE · AVANT LE 30 JUIN 2027</span><h1 id="rtitre" style="font-size:40px;margin-bottom:20px">Serez-vous des nôtres ?</h1>
-  <div class="card"><h3 style="margin-bottom:12px">· Les personnes de mon foyer</h3><div id="fmembres"></div><button type="button" class="btn" style="padding:6px 14px;font-size:14px" onclick="addM()">+ Ajouter une personne</button></div>
+  <div class="card"><h3 style="margin-bottom:12px">· Les personnes de mon foyer</h3><div id="fmembres"></div><button type="button" id="baddm" class="btn" style="padding:6px 14px;font-size:14px">+ Ajouter une personne</button></div>
   <div class="card"><h3 style="margin-bottom:12px">1. Ma présence</h3><div id="rev"></div></div>
   <div class="card" id="rvoy"><h3 style="margin-bottom:12px">2. Mon voyage</h3><p id="rvaller" style="font-weight:500;font-size:14px"></p><p style="font-size:14px;margin-top:8px"><strong>Retour :</strong> <span id="rvret">À choisir dans Mon voyage</span></p></div>
   <div class="card"><h3 style="margin-bottom:12px">3. Allergies et régimes</h3><textarea id="rall" rows="2" placeholder="Précisez ici..."></textarea></div>
   <div class="card"><h3 style="margin-bottom:12px">4. Voiture sur place</h3>
-    <label class="crow"><input type="radio" name="voit" checked onclick="document.getElementById('bplaque').style.display='none'"> Non</label>
+    <label class="crow"><input type="radio" name="voit" id="vnon" checked> Non</label>
+    <label class="crow"><input type="radio" name="voit" id="voui"> Oui</label>
+    <div id="bplaque" style="display:none;margin-top:8px"><input id="rplaque" class="inp" placeholder="Numéro de plaque (ex: 1-ABC-123)"></div>
+  </div>
+  <div class="card"><h3 style="margin-bottom:12px">5. Mes coordonnées & mot</h3>
+    <input id="remail" class="inp" type="email" placeholder="Votre adresse e-mail">
+    <input id="rtel" class="inp" type="tel" placeholder="Votre téléphone">
